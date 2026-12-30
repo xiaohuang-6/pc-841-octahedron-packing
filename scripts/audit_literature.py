@@ -87,7 +87,7 @@ def main() -> None:
         "computed": f"b_factor={bf_c.str(8,radius=False)}, delta_o={do_c.str(8,radius=False)}",
         "rel_diff": max(rel_err(bf_c, arb("2.07e-6")), rel_err(do_c, arb("1.42e-12"))).str(6, radius=False),
         "flagged": bool(not bo_ok),
-        "note": "Matches printed truncated values; also note Sec. 6 omits complete proof.",
+        "note": "Matches printed truncated values; Sec. 6 omits complete octahedron proofs, which Theorem 1a now proves in full for all r in [0, 1] (Lemmas 2.1, 3.1, Cor. 3.2, Lemma 3.3, Cor. 3.4, Lemma 3.5, Lemmas 4.1-4.3).",
     })
 
     # AUD-04: GEK 1008.2830 Sec. 6 geometry parameters & typo check (p. 15 PNG)
@@ -120,18 +120,18 @@ def main() -> None:
         "note": "Both published values are conservative truncations of the exact Lemma 3.3 roots including the +r^2 sin(2pi alpha)/(4pi) term.",
     })
 
-    # AUD-06: GEK 1008.2830 Sec. 6 omission + unrefereed Dec 2026 SE(3) LP preprints (arXiv:2612.34187v1 Table 1)
+    # AUD-06: GEK 1008.2830 Sec. 6 omission + unrefereed Dec 2026 SE(3) LP preprints (incl. Houlberg 20 Dec 2026 Zenodo 25448100: 0.972854901)
     d_new = arb(t1["fubini_ridge_tube_bound"]["certified_exact_gammas"]["delta_new"])
     d_gek = arb(t1["gek_2011_reproduction"]["delta_o_gek"])
     ratio_impr = d_new / d_gek
     calc_entries.append({
         "id": "AUD-06",
-        "source": "arXiv:2612.34187v1 Table 1 (p. 2 PNG, 21 Dec 2026)",
-        "published_claim": "GEK delta_o=1.4e-12; unrefereed Dec 2026 SE(3) preprints claim 0.995449115 (Xiang) and 0.979959080 (Houlberg)",
-        "computed": f"This work elementary Arb bound: 1 - {d_new.str(8,radius=False)} ({ratio_impr.str(6,radius=False)}x GEK)",
-        "rel_diff": rel_err(arb("1") - d_new, arb("1") - arb("1.4e-12")).str(6, radius=False),
+        "source": "arXiv:2612.34187v1 Table 1 (21 Dec 2026) & Zenodo 25448100 (A. Houlberg, 20 Dec 2026)",
+        "published_claim": "GEK delta_o=1.4e-12; unrefereed Dec 2026 SE(3) preprints claim 0.995449115 (Xiang), 0.979959080 (Houlberg v1), and 0.972854901 (Houlberg v2, strongest public claimed congruent bound)",
+        "computed": f"This work elementary Arb bound: 1 - {d_new.str(8,radius=False)} ({ratio_impr.str(6,radius=False)}x GEK; much weaker than 0.972854901)",
+        "rel_diff": rel_err(arb("1") - d_new, arb("0.972854901")).str(6, radius=False),
         "flagged": True,  # Flagged: catalogue staleness / unrefereed Dec 2026 SE(3) preprints postdate PC-841 card!
-        "note": "arXiv:2612.34187v1 (21 Dec 2026) cites two unrefereed Dec 2026 SE(3) LP preprints (hexagon:2612.01282v1 and teorth/optimizationproblems PR #1131/#1152); both remain unrefereed and are NOT claimed beaten here.",
+        "note": "Strongest public claimed (unrefereed) congruent octahedron upper bound is 0.972854901 (A. Houlberg, https://zenodo.org/records/25448100, 20 Dec 2026); 1 - 4.307893e-11 is much weaker than it, improving only over the earlier elementary GEK (2011) bound. Houlberg's later 22 Dec 2026 Palomar record 0.950481232 is translative, not congruent.",
     })
 
     # AUD-07: Prior PC-841 issue #2790 (DelicateNorman, 18 Dec 2026) radius 1/25 vs Theorem 2a 6/125

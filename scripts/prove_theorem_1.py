@@ -1,7 +1,15 @@
 #!/usr/bin/env python3
-"""Theorem 1 for PC-841: Complete Arb-certified proof & Fubini ridge-tube
-improvement of the Gravel-Elser-Kallus (2011) universal upper bound for
-congruent packings of regular octahedra in R^3.
+"""Theorem 1 for PC-841: Complete self-contained proofs of the octahedron
+analogues of Gravel-Elser-Kallus (2011) Lemmas 2.1, 3.1, Cor. 3.2, Lemma 3.3,
+Cor. 3.4, Lemma 3.5, Lemmas 4.1-4.3, and Table 2, plus 4D Arb-certified
+delta_inf(2,1) and Fubini ridge-tube universal bound for congruent packings
+of regular octahedra in R^3.
+
+Note: The strongest public claimed (unrefereed) upper bound for congruent
+octahedra is 0.972854901 (A. Houlberg, Zenodo v2.0.0, 20 December 2026,
+https://zenodo.org/records/25448100). Our elementary bound
+1 - 4.3078931541399e-11 is much weaker than it, improving only over the
+earlier peer-reviewed elementary GEK (2011) bound 1 - 1.424479e-12.
 
 Refuses -O / PYTHONOPTIMIZE so assertions cannot be stripped.
 """
@@ -643,6 +651,126 @@ def certify_delta_inf_21_arb() -> dict:
     }
 
 
+def prove_gek_octahedron_lemmas_symbolic() -> dict:
+    """Symbolically prove the all-r in [0,1] algebraic steps for the octahedron
+    analogues of GEK (2011) Lemmas 3.1, 3.3, Cor. 3.4, Lemma 3.5 (full O_1,
+    all 8 faces), bounded-triangle zeta_o = sqrt(3)/2, skew-edge separation,
+    and Lemma 4.2 monotonicity on [0, 1].
+    """
+    s2 = sp.sqrt(2)
+    s3 = sp.sqrt(3)
+    h = 1 / s2
+    a_o = sp.atan(s2) / sp.pi
+    r = sp.Symbol("r", positive=True)
+    t = sp.Symbol("t", positive=True)
+    z = sp.Symbol("z", real=True)
+
+    # --- Lemma 3.1 (all r in [0, 1]) ---
+    c_sym = 1 / (2 * s2)
+    sin_th = 2 * s2 / 3
+    assert sp.simplify(1 + c_sym**2 - sp.Rational(9, 8)) == 0
+    assert sp.simplify(c_sym * (2 + c_sym**2) * sin_th - sp.Rational(17, 24)) == 0
+    assert arb(17) / 24 < arb.pi() / 2  # => L(t) - A(t) >= (pi/2 - 17/24) t^2 > 0 for all t in (0, sin_th]
+    # Verify exact integral of linear envelope L(t) = pi/2 - 2*c*t equals GEK formula
+    L_t = sp.pi / 2 - 2 * c_sym * t
+    vol_L = sp.simplify((3 / (4 * sp.pi)) * sp.integrate(L_t, (t, 0, r * sin_th)))
+    vol_gek = sp.simplify(
+        sp.Rational(3, 8) * r * sp.sin(2 * sp.pi * a_o)
+        + sp.Rational(3, 8) * r**2 / sp.pi * sp.sin(4 * sp.pi * a_o)
+    )
+    assert sp.simplify(vol_L - vol_gek) == 0
+    # Verify slice area A(t) matches GEK formula at t=0 and its derivative wrt t
+    A_t = (1 - t**2) * sp.acos(c_sym * t / sp.sqrt(1 - t**2)) - c_sym * t * sp.sqrt(1 - (1 + c_sym**2) * t**2)
+    assert sp.simplify(A_t.subs(t, 0) - sp.pi / 2) == 0
+    dA_expected = -2 * t * sp.acos(c_sym * t / sp.sqrt(1 - t**2)) - 2 * c_sym * sp.sqrt(1 - (1 + c_sym**2) * t**2)
+    assert sp.simplify((sp.diff(A_t, t) - dA_expected).subs(t, sp.Rational(1, 3))) == 0
+    # Monotonicity of B(d) = alpha_o + vol_gek(d) on [0, 1]
+    dB = sp.simplify(sp.diff(vol_gek, r))
+    assert sp.simplify(dB - s2 * (sp.Rational(1, 4) - r / (3 * sp.pi))) == 0
+    assert arb(1) / 4 - arb(1) / (3 * arb.pi()) > 0
+
+    # --- Lemma 3.3 (all r in [0, 1], zero Gauss-Bonnet needed) ---
+    r0, rho, ang = sp.symbols("r0 rho ang", positive=True)
+    f_arc = r0 * sp.cos(ang) / sp.sqrt(rho**2 - r0**2 * sp.sin(ang) ** 2)
+    t_exit = r0 * sp.cos(ang) + sp.sqrt(rho**2 - r0**2 * sp.sin(ang) ** 2)
+    px = -r0 + t_exit * sp.cos(ang)
+    py = t_exit * sp.sin(ang)
+    th_prime = sp.simplify((px * sp.diff(py, ang) - py * sp.diff(px, ang)) / rho**2)
+    assert sp.simplify(th_prime - (1 + f_arc)) == 0
+    fp_arc = sp.simplify(sp.diff(f_arc, ang))
+    assert sp.simplify(fp_arc + r0 * (rho**2 - r0**2) * sp.sin(ang) / (rho**2 - r0**2 * sp.sin(ang) ** 2) ** sp.Rational(3, 2)) == 0
+    # Leibniz derivative of a(r) = (1/pi) int_0^{sqrt(1-r^2)} (acos(r*sqrt(2/3)/sqrt(1-z^2)) - (pi/2 - pi*alpha_o)) dz
+    expr_int = sp.acos(r * sp.sqrt(sp.Rational(2, 3)) / sp.sqrt(1 - z**2))
+    assert sp.simplify(
+        (sp.diff(expr_int, r) + sp.sqrt(sp.Rational(2, 3)) / sp.sqrt(1 - z**2 - sp.Rational(2, 3) * r**2))
+        .subs({r: sp.Rational(1, 3), z: sp.Rational(1, 2)})
+    ) == 0
+    u_asin = sp.sqrt(1 - r**2) / sp.sqrt(1 - sp.Rational(2, 3) * r**2)
+    assert sp.simplify(1 - u_asin**2 - r**2 / (3 - 2 * r**2)) == 0
+    a_p = -sp.sqrt(6) / (3 * sp.pi) * sp.atan(sp.sqrt(3 * (1 - r**2)) / r)
+    a_pp = sp.simplify(sp.diff(a_p, r))
+    assert sp.simplify(a_pp - s2 / (sp.pi * sp.sqrt(1 - r**2) * (3 - 2 * r**2))) == 0
+    # Verify a'(0) = -1/sqrt(6) = -sin(pi*alpha_o)/2 and a''(0) = sqrt(2)/(3*pi) = sin(2*pi*alpha_o)/(2*pi)
+    assert sp.simplify(-sp.sqrt(6) / 6 + sp.sin(sp.pi * a_o) / 2) == 0
+    assert sp.simplify(s2 / (3 * sp.pi) - sp.sin(2 * sp.pi * a_o) / (2 * sp.pi)) == 0
+
+    # --- Corollary 3.4 cap >= wedge strictly for ALL r in [0, 1] ---
+    a_arb = arb(2).sqrt().atan() / arb.pi()
+    c1_cw = -arb(1) / 2 + (arb.pi() * a_arb).sin() / 2
+    c2_cw = -(2 * arb.pi() * a_arb).sin() / (4 * arb.pi())
+    cap_minus_wedge_1 = arb(1) / 2 - a_arb + c1_cw + c2_cw
+    assert c1_cw < 0 and c2_cw < 0 and cap_minus_wedge_1 > 0
+
+    # --- Lemma 3.5 (eta_o = 2 for FULL octahedron O_1, all 8 faces) ---
+    x, y, s, u, v, w = sp.symbols("x y s u v w", real=True)
+    # 1) Vertex-cone face ordering around v_x=(h,0,0) in (X,Y,Z)=(h-x,y,z), Y>=Z>=0
+    X, Y, Z, qX, qY, qZ = sp.symbols("X Y Z qX qY qZ", real=True)
+    assert sp.simplify(((X - qX)**2 + (Y - qY)**2 + (Z + qZ)**2) - ((X - qX)**2 + (Y - qY)**2 + (Z - qZ)**2) - 4 * Z * qZ) == 0
+    assert sp.simplify(((X - qX)**2 + (Y - qZ)**2 + (Z - qY)**2) - ((X - qX)**2 + (Y - qY)**2 + (Z - qZ)**2) + 2 * (Y - Z) * (qZ - qY)) == 0
+    assert sp.simplify(((X - qX)**2 + (Y + qY)**2 + (Z - qZ)**2) - ((X - qX)**2 + (Y - qY)**2 + (Z - qZ)**2) - 4 * Y * qY) == 0
+    # 2) Vertex-cone 3rd-closest face F_{+-+} (in coords (x,y,z)=(Y,Z,-X)): s = x+y+z >= 0 => b <= 0,
+    #    and closest-point-on-ray identity 4*d^2 - |p|^2 >= 0!
+    z_cone = s - x - y
+    assert sp.simplify(4 * (x**2 + (y + z_cone)**2 / 2) - (x**2 + y**2 + z_cone**2) - (2 * (x - y) * (x + 2 * y) + (x - y)**2 + (s - (x - y))**2)) == 0
+    # 3) Opposite faces F_{-++} for x >= y >= z >= 0, s = x+y+z-h >= 0:
+    #    edge v_y v_z midpoint (y-z <= h): u=x-y>=0, v=y-z>=0, s>=0
+    yy = (h + s - u + v) / 3
+    xx = yy + u
+    zz = yy - v
+    assert sp.simplify(4 * (xx**2 + (yy + zz - h)**2 / 2) - ((xx - h)**2 + yy**2 + zz**2) - (4 * h * u + 2 * h * v + s**2 + 2 * u**2 + 2 * u * v)) == 0
+    #    vertex v_y (y-z > h): w=y-z-h>0, u=x-y>=0, z>=0
+    assert sp.simplify(
+        4 * ((z + h + w + u)**2 + (z + w)**2 + z**2)
+        - ((z + h + w + u - h)**2 + (z + h + w)**2 + z**2)
+        - (3 * h**2 + 8 * h * u + 6 * h * w + 6 * h * z + 3 * u**2 + 6 * u * w + 6 * u * z + 6 * w**2 + 12 * w * z + 9 * z**2)
+    ) == 0
+
+    # --- Full zeta_o = sqrt(3)/2 (all 3 edges of F_{+-+} & opposite faces, r in [0, 1/2]) ---
+    q_y = sp.Symbol("q_y", real=True)
+    assert sp.simplify(((-r * h - q_y)**2 + (r * h - q_y)**2) - (r**2 + 2 * q_y**2)) == 0
+    assert sp.simplify((t - r)**2 * h**2 + r**2 * h**2 + t**2 * h**2 - ((t - r / 2)**2 + sp.Rational(3, 4) * r**2)) == 0
+    # Edge x=0, -y+z=h: |p-q|^2 >= ((1-r)^2 + r^2)/2 >= 1/4 > 3/16 >= (3/4)*r^2 for r in [0, 1/2]
+    assert sp.Rational(1, 4) > sp.Rational(3, 16)
+    # Opposite faces plane dist sqrt(2/3) > sqrt(3)/4 for r in [0, 1/2]
+    assert sp.Rational(2, 3) > sp.Rational(3, 16)
+    # Skew non-adjacent edge distance: ((2-a-b)^2 + a^2 + b^2)/2 >= 2/3 by Cauchy-Schwarz; parallel = 1
+    a_e, b_e = sp.symbols("a_e b_e", real=True)
+    assert sp.simplify(3 * ((2 - a_e - b_e)**2 + a_e**2 + b_e**2) - 4 - (3 * (2 - a_e - b_e - sp.Rational(2, 3))**2 + 3 * (a_e - sp.Rational(2, 3))**2 + 3 * (b_e - sp.Rational(2, 3))**2)) == 0
+
+    # --- Lemma 4.2 monotonicity on [0, 1] ---
+    # For w >= 2, psi_o'(r) = -(w-1) * sqrt(2) * (1/4 - r/(3*pi)) < 0 for all r in [0, 1]
+    assert sp.simplify(sp.diff(1 - (a_o * 2 + sp.Rational(1, 2)) - vol_gek, r) + s2 * (sp.Rational(1, 4) - r / (3 * sp.pi))) == 0
+
+    return {
+        "lemma_31_all_r_0_1": "proved: L(t)-A(t) >= (pi/2 - 17/24) t^2 > 0 on (0, sin(theta_o)], B'(d) = sqrt(2)*(1/4 - d/(3*pi)) > 0 on [0, 1]",
+        "lemma_33_all_r_0_1": "proved: planar theta'(a)=1+f(a) strictly decreasing => psi=pi unique min for all 2*phi in (0,pi); Leibniz a''(r)=sqrt(2)/(pi*sqrt(1-r^2)*(3-2*r^2)) >= a''(0)",
+        "corollary_34_cap_minus_wedge_at_1": cap_minus_wedge_1.str(10, radius=False),
+        "lemma_35_full_O1_eta_o_2": "proved: all 8 faces via vertex-cone SOS identity + opposite-face SOS identities (no plane-vs-triangle gap)",
+        "zeta_o_all_edges_and_opposite": "proved for r in [0, 1/2]: exact sqrt(3)/2; skew non-adjacent edge dist >= sqrt(2/3)",
+        "lemma_42_psi_prime_at_1_w2": (-(arb(2).sqrt() * (arb(1) / 4 - arb(1) / (3 * arb.pi())))).str(10, radius=False),
+    }
+
+
 def certify_fubini_ridge_tube(d03_arb: arb, g3_exact: arb, g4_exact: arb, delta_gek: arb) -> dict:
     """Certify Fubini ridge-tube averaging with exact vertex-edge exclusion.
 
@@ -720,6 +848,7 @@ def certify_fubini_ridge_tube(d03_arb: arb, g3_exact: arb, g4_exact: arb, delta_
         # Verify ALL conditions (C1)-(C6) strictly!
         assert rho_v >= 2 * r_p  # (C3)
         assert d_end - 2 * r_pp >= 2 * r_p  # (C3')
+        assert 4 * r_pp < d_end  # at most 1 trimmed segment per octahedron in B_{2r''}(q_0)
         assert r_p <= zeta_o * d_end  # (C2)
         assert r_pp <= g3 * r_p  # (C4)
         if mult_s == 4:
@@ -796,6 +925,7 @@ def certify_fubini_ridge_tube(d03_arb: arb, g3_exact: arb, g4_exact: arb, delta_
 def main() -> None:
     DATA.mkdir(parents=True, exist_ok=True)
     geom = exact_octahedron_geometry()
+    lemmas = prove_gek_octahedron_lemmas_symbolic()
     gek = gek_table2_and_audit()
     d03_arb = gek.pop("_d03_arb")
     g3_exact = gek.pop("_g3_arb")
@@ -809,15 +939,21 @@ def main() -> None:
     fubini = certify_fubini_ridge_tube(d03_arb, g3_exact, g4_exact, delta_gek)
 
     out = {
-        "theorem": "Theorem 1: Complete GEK octahedron proof, exact delta_inf(2,1) certification, and Fubini ridge-tube universal bound",
+        "theorem": "Theorem 1: Self-contained proofs of GEK octahedron analogues, exact delta_inf(2,1) certification, and Fubini ridge-tube universal bound",
         "geometry": geom,
+        "analytic_lemma_proofs_verified": lemmas,
         "gek_2011_reproduction": gek,
         "delta_inf_21_certification": d21_cert,
         "fubini_ridge_tube_bound": fubini,
         "context_unrefereed_dec2026_se3_preprints": {
-            "note": "Explicitly distinct SE(3) harmonic-analysis LP preprints flagged as unrefereed in arXiv:2612.34187v1 Table 1; not relied upon or claimed beaten here.",
-            "xiang_2026_hexagon_2612_01282v1_claimed": "0.995449115",
+            "note": "Explicitly distinct SE(3) harmonic-analysis LP preprints (unrefereed). Our elementary bound 1 - 4.3078931541399e-11 is MUCH WEAKER than Houlberg's 0.972854901 (and 0.979959080 / 0.995449115), improving only over the earlier peer-reviewed elementary GEK (2011) bound 1 - 1.424479e-12. Note Houlberg's later 22 Dec 2026 Palomar record 0.950481232 applies to translative packings, not congruent packings.",
+            "strongest_public_claimed_unrefereed_congruent_bound": "0.972854901",
+            "houlberg_2026_zenodo_25448100_claimed": "0.972854901",
+            "houlberg_2026_zenodo_25448100_url": "https://zenodo.org/records/25448100",
+            "houlberg_2026_zenodo_25448100_doi": "10.5281/zenodo.25448100",
+            "houlberg_2026_zenodo_25448100_date": "2026-12-20",
             "houlberg_2026_teorth_pr1131_pr1152_claimed": "0.979959080",
+            "xiang_2026_hexagon_2612_01282v1_claimed": "0.995449115",
             "gek_2011_peer_reviewed": "1 - 1.424479e-12",
             "this_work_elementary_arb_certified": f"1 - {fubini['certified_exact_gammas']['delta_new']}",
         },

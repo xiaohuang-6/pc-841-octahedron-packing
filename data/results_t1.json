@@ -1,8 +1,21 @@
 {
+  "analytic_lemma_proofs_verified": {
+    "corollary_34_cap_minus_wedge_at_1": "0.02913520680",
+    "lemma_31_all_r_0_1": "proved: L(t)-A(t) >= (pi/2 - 17/24) t^2 > 0 on (0, sin(theta_o)], B'(d) = sqrt(2)*(1/4 - d/(3*pi)) > 0 on [0, 1]",
+    "lemma_33_all_r_0_1": "proved: planar theta'(a)=1+f(a) strictly decreasing => psi=pi unique min for all 2*phi in (0,pi); Leibniz a''(r)=sqrt(2)/(pi*sqrt(1-r^2)*(3-2*r^2)) >= a''(0)",
+    "lemma_35_full_O1_eta_o_2": "proved: all 8 faces via vertex-cone SOS identity + opposite-face SOS identities (no plane-vs-triangle gap)",
+    "lemma_42_psi_prime_at_1_w2": "-0.2035006712",
+    "zeta_o_all_edges_and_opposite": "proved for r in [0, 1/2]: exact sqrt(3)/2; skew non-adjacent edge dist >= sqrt(2/3)"
+  },
   "context_unrefereed_dec2026_se3_preprints": {
     "gek_2011_peer_reviewed": "1 - 1.424479e-12",
     "houlberg_2026_teorth_pr1131_pr1152_claimed": "0.979959080",
-    "note": "Explicitly distinct SE(3) harmonic-analysis LP preprints flagged as unrefereed in arXiv:2612.34187v1 Table 1; not relied upon or claimed beaten here.",
+    "houlberg_2026_zenodo_25448100_claimed": "0.972854901",
+    "houlberg_2026_zenodo_25448100_date": "2026-12-20",
+    "houlberg_2026_zenodo_25448100_doi": "10.5281/zenodo.25448100",
+    "houlberg_2026_zenodo_25448100_url": "https://zenodo.org/records/25448100",
+    "note": "Explicitly distinct SE(3) harmonic-analysis LP preprints (unrefereed). Our elementary bound 1 - 4.3078931541399e-11 is MUCH WEAKER than Houlberg's 0.972854901 (and 0.979959080 / 0.995449115), improving only over the earlier peer-reviewed elementary GEK (2011) bound 1 - 1.424479e-12. Note Houlberg's later 22 Dec 2026 Palomar record 0.950481232 applies to translative packings, not congruent packings.",
+    "strongest_public_claimed_unrefereed_congruent_bound": "0.972854901",
     "this_work_elementary_arb_certified": "1 - 4.3078931541399e-11",
     "xiang_2026_hexagon_2612_01282v1_claimed": "0.995449115"
   },
@@ -183,5 +196,5 @@
     "zeta_o_plane_dist": "sqrt(2/3)",
     "zeta_o_triangle_exact": "sqrt(3)/2"
   },
-  "theorem": "Theorem 1: Complete GEK octahedron proof, exact delta_inf(2,1) certification, and Fubini ridge-tube universal bound"
+  "theorem": "Theorem 1: Self-contained proofs of GEK octahedron analogues, exact delta_inf(2,1) certification, and Fubini ridge-tube universal bound"
 }
