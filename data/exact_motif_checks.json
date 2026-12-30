@@ -1,0 +1,10 @@
+{
+  "exact_rational_arithmetic": "fractions.Fraction (zero floating-point)",
+  "kernel_ray_half_density": "144/161",
+  "minkowski_contacts": 14,
+  "minkowski_density": "18/19",
+  "mixed_pair_overlap_4_3": true,
+  "mixed_pair_sep_5_3": true,
+  "rotated_minkowski_density": "18/19",
+  "shrunk_999_1000_rejected": true
+}

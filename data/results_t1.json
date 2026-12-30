@@ -1,0 +1,187 @@
+{
+  "context_unrefereed_dec2026_se3_preprints": {
+    "gek_2011_peer_reviewed": "1 - 1.424479e-12",
+    "houlberg_2026_teorth_pr1131_pr1152_claimed": "0.979959080",
+    "note": "Explicitly distinct SE(3) harmonic-analysis LP preprints flagged as unrefereed in arXiv:2612.34187v1 Table 1; not relied upon or claimed beaten here.",
+    "this_work_elementary_arb_certified": "1 - 4.3078931541399e-11",
+    "xiang_2026_hexagon_2612_01282v1_claimed": "0.995449115"
+  },
+  "delta_inf_21_certification": {
+    "arb_bb_boxes_checked": 2911,
+    "arb_bb_boxes_pruned": 1456,
+    "arb_bb_slack": "0.0005",
+    "certified_delta_inf_21_lo": "0.1717029482231438",
+    "certified_upper_bound_two_caps": "0.524210327792159814",
+    "convexity_proof": "d^2/da^2 F(cos a) = (9/4) sin^2(a) cos(a) >= 0 on [0, pi/2]",
+    "exact_delta_inf_21": "0.172202948223143821",
+    "exact_extremizer_caps": "hemisphere (alpha_1 = pi/2) + cap (alpha_2 = acos(sqrt(2/3)))",
+    "exact_max_two_caps_vol": "0.523710327792159814",
+    "improvement_over_gek_21_factor": "31.168902"
+  },
+  "fubini_ridge_tube_bound": {
+    "certified_exact_gammas": {
+      "L_rem_per_octahedron": "3.54000000000",
+      "M_max_edges_per_vertex": 7,
+      "R_vertex_ball": "0.193564064606",
+      "b_f_total": "4.3078931543254e-11",
+      "b_geom_factor": "6.2745309111196e-5",
+      "d_end": "0.160000000000",
+      "delta_new": "4.3078931541399e-11",
+      "delta_new_arb_lo": "[4.3078931541398589857608929355649420735009565578709023918364250092177571238658941e-11 +/- 5.75e-92]",
+      "improvement_vs_gek_factor": "30.241889",
+      "mult_s": 4,
+      "r_double_prime": "0.00399472199648",
+      "r_prime": "0.0235052780024",
+      "r_w": "0.138564064606",
+      "rho_exc": "0.0550000000000",
+      "rho_v": "0.0510052780035",
+      "vertex_edge_ratio_bound": "7.99475749692"
+    },
+    "conservative_gek_gammas": {
+      "L_rem_per_octahedron": "3.54000000000",
+      "M_max_edges_per_vertex": 7,
+      "R_vertex_ball": "0.193564064606",
+      "b_f_total": "4.2884084364837e-11",
+      "b_geom_factor": "6.2461510372433e-5",
+      "d_end": "0.160000000000",
+      "delta_new": "4.2884084362998e-11",
+      "delta_new_arb_lo": "[4.2884084362998101803396328692295342582602857396881724199190545802453670466544854e-11 +/- 1.62e-91]",
+      "improvement_vs_gek_factor": "30.105104",
+      "mult_s": 4,
+      "r_double_prime": "0.00398567763983",
+      "r_prime": "0.0235143223590",
+      "r_w": "0.138564064606",
+      "rho_exc": "0.0550000000000",
+      "rho_v": "0.0510143223602",
+      "vertex_edge_ratio_bound": "7.99475749692"
+    }
+  },
+  "gek_2011_reproduction": {
+    "b_factor_gek": "2.0747813983102e-6",
+    "b_o_gek": "1.4244788509469e-12",
+    "d11_d02": "0.195913276015303635",
+    "delta_o_gek": "1.4244788509449e-12",
+    "delta_o_gek_arb_lo": "[1.4244788509448629075312531803275554780500809874530680648101443678272384639334051e-12 +/- 1.31e-92]",
+    "gamma_o3_exact": "0.18278664279460",
+    "gamma_o3_gek": "0.182",
+    "gamma_o4_exact": "0.33993571014685",
+    "gamma_o4_gek": "0.339",
+    "lemma31_checks": [
+      {
+        "exact_vol_frac": "0.3076146506717758",
+        "gek_bound": "0.3076147552546611",
+        "r": "0.01",
+        "slack_exact_minus_bound": "-1.0458289e-7"
+      },
+      {
+        "exact_vol_frac": "0.3215638416321863",
+        "gek_bound": "0.3215768276151607",
+        "r": "0.05",
+        "slack_exact_minus_bound": "-1.2985983e-5"
+      },
+      {
+        "exact_vol_frac": "0.3385887823012809",
+        "gek_bound": "0.3386917994472262",
+        "r": "0.10",
+        "slack_exact_minus_bound": "-0.00010301715"
+      },
+      {
+        "exact_vol_frac": "0.3452553412592767",
+        "gek_bound": "0.3454327512765007",
+        "r": "0.12",
+        "slack_exact_minus_bound": "-0.00017741002"
+      },
+      {
+        "exact_vol_frac": "0.3477434811712888",
+        "gek_bound": "0.3479561698591639",
+        "r": "0.127533",
+        "slack_exact_minus_bound": "-0.00021268869"
+      },
+      {
+        "exact_vol_frac": "0.3550869090511647",
+        "gek_bound": "0.3554316394808929",
+        "r": "0.15",
+        "slack_exact_minus_bound": "-0.00034473043"
+      },
+      {
+        "exact_vol_frac": "0.3709862569599635",
+        "gek_bound": "0.3717963477161608",
+        "r": "0.20",
+        "slack_exact_minus_bound": "-0.00081009076"
+      },
+      {
+        "exact_vol_frac": "0.3862176134241088",
+        "gek_bound": "0.3877859241530299",
+        "r": "0.25",
+        "slack_exact_minus_bound": "-0.0015683107"
+      }
+    ],
+    "lemma33_checks": [
+      {
+        "exact_min_sigma": "0.283861966628776",
+        "gek_lower_bound": "0.2838618753607026",
+        "margin_exact_minus_bound": "9.1268073e-8",
+        "r": "0.05"
+      },
+      {
+        "exact_min_sigma": "0.2640136231760378",
+        "gek_lower_bound": "0.2640121585351077",
+        "margin_exact_minus_bound": "1.4646409e-6",
+        "r": "0.10"
+      },
+      {
+        "exact_min_sigma": "0.2322869278150622",
+        "gek_lower_bound": "0.2322707082583056",
+        "margin_exact_minus_bound": "1.6219557e-5",
+        "r": "0.182"
+      },
+      {
+        "exact_min_sigma": "0.2067722385535855",
+        "gek_lower_bound": "0.2067137988487155",
+        "margin_exact_minus_bound": "5.8439705e-5",
+        "r": "0.25"
+      },
+      {
+        "exact_min_sigma": "0.1745146173875474",
+        "gek_lower_bound": "0.1743126577982044",
+        "margin_exact_minus_bound": "0.00020195959",
+        "r": "0.339"
+      }
+    ],
+    "r_7": "0.033064860698143",
+    "table2": {
+      "(0,3)": {
+        "delta_hat": "6.86568161883e-7",
+        "pi": "0.127533373380",
+        "t": "0.912260171954"
+      },
+      "(1,2)": {
+        "delta_hat": "0.000330987900453",
+        "pi": "0.119101185331",
+        "t": "1.10817344797"
+      },
+      "(2,1)": {
+        "delta_hat": "0.00550879037293",
+        "pi": "0.304086723985",
+        "t": "1.30408672398"
+      }
+    }
+  },
+  "geometry": {
+    "alpha_o": "[0.30408672398469636491457222038878454434168567528029985635603085098899929566127888 +/- 5.07e-81]",
+    "dihedral_angle_cos": "-1/3",
+    "edges_e": 12,
+    "eta_o_exact": "2",
+    "inscribed_vertex_cone_radius": "1/sqrt(2)",
+    "omega_v_over_4pi": "[0.10817344796939272982914444077756908868337135056059971271206170197799859132255775 +/- 3.81e-81]",
+    "omega_v_sr": "[1.3593476378164877483855700535670562655529787613298322857276958499596635546593936 +/- 5.21e-80]",
+    "theta_o_rad": "[1.9106332362490185563277142050315155084868293900200109819193962586438240918079529 +/- 1.30e-80]",
+    "unit_edge_length": "1",
+    "vertices_g": 6,
+    "volume_arb": "[0.47140452079103168293389624140323269285655729179231602439222657933024415948736901 +/- 3.44e-81]",
+    "volume_exact": "sqrt(2)/3",
+    "zeta_o_plane_dist": "sqrt(2/3)",
+    "zeta_o_triangle_exact": "sqrt(3)/2"
+  },
+  "theorem": "Theorem 1: Complete GEK octahedron proof, exact delta_inf(2,1) certification, and Fubini ridge-tube universal bound"
+}

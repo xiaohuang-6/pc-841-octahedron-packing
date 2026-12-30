@@ -1,0 +1,214 @@
+{
+  "theorem": "Theorem 3: Bravais-lattice landscape, ABAB twisted double-lattice curve, and Minkowski 3D toric-code certification",
+  "theorem_3a_bravais": {
+    "bcc_axis_aligned": {
+      "box_cert_l1_gt": "5/2",
+      "density_exact": "1/3",
+      "density_float": "0.3333333333333333",
+      "det_tight": "4",
+      "gap_below_18_19": "0.61403508771930",
+      "kissing_contacts": 6,
+      "min_l1_unscaled": "1",
+      "name": "BCC (axis-aligned)"
+    },
+    "dual_benchmarks": {
+      "lattice_covering_density_2609_23210v3": "9/8",
+      "lattice_covering_density_float": "1.1250000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "simultaneous_packing_covering_2310_18643v2": "7/6",
+      "translative_covering_lb_2304_07833": "1 + 4/6^10",
+      "translative_covering_lb_float": "[1.0000000661526867516808074649867059560703822249318362715710680959880776981828651 +/- 2.48e-80]"
+    },
+    "face_stacked_trigonal_111": {
+      "box_cert_l1_gt": "10/3",
+      "density_exact": "2/3",
+      "density_float": "0.6666666666666667",
+      "det_tight": "2",
+      "gap_below_18_19": "0.28070175438596",
+      "kissing_contacts": 8,
+      "min_l1_unscaled": "2",
+      "name": "Face-stacked trigonal (ABC, aligned [111])"
+    },
+    "fcc_octet_truss": {
+      "box_cert_l1_gt": "8/3",
+      "density_exact": "2/3",
+      "density_float": "0.6666666666666667",
+      "det_tight": "2",
+      "gap_below_18_19": "0.28070175438596",
+      "kissing_contacts": 18,
+      "min_l1_unscaled": "2",
+      "name": "FCC (axis-aligned)"
+    },
+    "minkowski_1904": {
+      "box_cert_l1_gt": "8/3",
+      "density_exact": "18/19",
+      "density_float": "0.9473684210526316",
+      "det_tight": "38/27",
+      "gap_below_18_19": "0",
+      "kissing_contacts": 14,
+      "min_l1_unscaled": "2",
+      "name": "Minkowski (optimal lattice, 1904)"
+    },
+    "sheared_trigonal": {
+      "box_cert_l1_gt": "10/3",
+      "density_exact": "9/14",
+      "density_float": "0.6428571428571429",
+      "det_tight": "56/27",
+      "gap_below_18_19": "0.30451127819549",
+      "kissing_contacts": 8,
+      "min_l1_unscaled": "2",
+      "name": "Face-to-face sheared trigonal (3/4?)"
+    },
+    "simple_cubic_axis_aligned": {
+      "box_cert_l1_gt": "4",
+      "density_exact": "1/6",
+      "density_float": "0.1666666666666667",
+      "det_tight": "8",
+      "gap_below_18_19": "0.78070175438596",
+      "kissing_contacts": 6,
+      "min_l1_unscaled": "1",
+      "name": "Simple Cubic (axis-aligned)"
+    },
+    "symmetric_3fold_candidate": {
+      "box_cert_l1_gt": "10/3",
+      "density_exact": "8/9",
+      "density_float": "0.8888888888888889",
+      "det_tight": "3/2",
+      "gap_below_18_19": "0.058479532163743",
+      "kissing_contacts": 16,
+      "min_l1_unscaled": "2",
+      "name": "Symmetric 3-fold lattice (Minkowski candidate, check exact)"
+    }
+  },
+  "theorem_3b_abab_twisted": {
+    "beats_18_19": false,
+    "family": "ABAB [111]-stacked triangular layers with relative twist theta in [0, 60 deg]",
+    "hole_shifted_twist_curve": [
+      {
+        "density": "0.6666666667",
+        "gap_below_18_19": "0.2807017544",
+        "h_min": "1.1547005384",
+        "theta_deg": 0
+      },
+      {
+        "density": "0.6666666667",
+        "gap_below_18_19": "0.2807017544",
+        "h_min": "1.1547005384",
+        "theta_deg": 10
+      },
+      {
+        "density": "0.6666666667",
+        "gap_below_18_19": "0.2807017544",
+        "h_min": "1.1547005384",
+        "theta_deg": 20
+      },
+      {
+        "density": "0.6666666667",
+        "gap_below_18_19": "0.2807017544",
+        "h_min": "1.1547005384",
+        "theta_deg": 30
+      },
+      {
+        "density": "0.6666666667",
+        "gap_below_18_19": "0.2807017544",
+        "h_min": "1.1547005384",
+        "theta_deg": 40
+      },
+      {
+        "density": "0.6666666667",
+        "gap_below_18_19": "0.2807017544",
+        "h_min": "1.1547005384",
+        "theta_deg": 50
+      },
+      {
+        "density": "0.6666666667",
+        "gap_below_18_19": "0.2807017544",
+        "h_min": "1.1547005384",
+        "theta_deg": 60
+      }
+    ],
+    "layer_2d_cell_area_exact": "sqrt(3)",
+    "scope_note": "Analytic/SAT curve for this specific 2-particle family only; does not rule out general 2-particle motifs.",
+    "unshifted_face_to_face_density_all_theta": "2/3"
+  },
+  "theorem_3c_toric_code": {
+    "d_X_formula": "d_X = 19 m^2 (verified min dual l1 = 19 at m=1; scales as m^2)",
+    "det_P": 38,
+    "family_table": [
+      {
+        "d_X_19m2": 19,
+        "d_Z": 6,
+        "det_L": 38,
+        "m": 1,
+        "minkowski_bound_19dZ3_36": 114,
+        "n_qubits": 114,
+        "tight": true
+      },
+      {
+        "d_X_19m2": 76,
+        "d_Z": 12,
+        "det_L": 304,
+        "m": 2,
+        "minkowski_bound_19dZ3_36": 912,
+        "n_qubits": 912,
+        "tight": true
+      },
+      {
+        "d_X_19m2": 171,
+        "d_Z": 18,
+        "det_L": 1026,
+        "m": 3,
+        "minkowski_bound_19dZ3_36": 3078,
+        "n_qubits": 3078,
+        "tight": true
+      },
+      {
+        "d_X_19m2": 304,
+        "d_Z": 24,
+        "det_L": 2432,
+        "m": 4,
+        "minkowski_bound_19dZ3_36": 7296,
+        "n_qubits": 7296,
+        "tight": true
+      },
+      {
+        "d_X_19m2": 475,
+        "d_Z": 30,
+        "det_L": 4750,
+        "m": 5,
+        "minkowski_bound_19dZ3_36": 14250,
+        "n_qubits": 14250,
+        "tight": true
+      },
+      {
+        "d_X_19m2": 684,
+        "d_Z": 36,
+        "det_L": 8208,
+        "m": 6,
+        "minkowski_bound_19dZ3_36": 24624,
+        "n_qubits": 24624,
+        "tight": true
+      }
+    ],
+    "integer_period_matrix_P": [
+      [
+        2,
+        -1,
+        -3
+      ],
+      [
+        3,
+        -2,
+        1
+      ],
+      [
+        1,
+        3,
+        -2
+      ]
+    ],
+    "min_l1_in_PZ3": 6,
+    "min_l1_in_adjPT_Z3": 19,
+    "n_bound_formula": "n = 3|det L| >= 19 d_Z^3 / 36",
+    "source": "arXiv:2611.37781v1 (Xiang Zou, 27 Nov 2026)"
+  }
+}

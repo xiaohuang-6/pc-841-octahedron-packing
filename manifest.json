@@ -1,0 +1,29 @@
+{
+  "algorithm": "sha256",
+  "count": 23,
+  "files": {
+    ".gitignore": "dfa23c6944de27941ea6967fd1e730a83ffb9da0001d9383aa4e78f3ef526baf",
+    "LICENSE": "168339fd16532f221f820f8f7ea5f846c3f155b86f3eeac585d8bcba3cfe7738",
+    "README.md": "db4112e4b8fc431c75a6d15e28acf3e6f2a3a95c1eb6daab53a137694677d212",
+    "cpp/crosscheck.cpp": "5d159e2485f4b3c143b4dc96a8fffc899b98789b2b893d593c5e8c6f6cab3c4b",
+    "cpp/verify_motif_exact.py": "a7f7e783fd5c936a4cbf4373ba37a2171e6020a4c05ba8d3bfc9ecf6f47c6f75",
+    "data/audit_report.json": "23286475d0b0f80de1fd0c9a3b2ce0d8fbdcc9e65df2e25f4c64099709b1fd48",
+    "data/cpp_crosscheck.json": "17e99f0525bd8854248654ae9e73ce86040a0b13e399ad425dcfe46c590e2be2",
+    "data/exact_motif_checks.json": "171f502a7d5eba69a8c07e7a1f07e71954f504769aedada87356c86dba88bcbf",
+    "data/results_t1.json": "6734f89a84ff99a31f065363bf9c0f4347aec97a8d0425661b64e88ccb6fae44",
+    "data/results_t2.json": "0bc06cf9d001df45c1acae6450b0ae9a0a0509b84a0e2b81c3485e08c9e7a527",
+    "data/results_t3.json": "5169afc998cf04674d59597563e9d691c9c0ba374ef36cd26140ea90a7c16273",
+    "data/tamper_results.json": "507b8abc415384e211bb72ce10b45e9a3563716fde047e4d2e33b755788f1858",
+    "log.md": "4d5179f6a9c00a06bd4e55c21b630f394c6f33eead3002e22694ea0a17fb9085",
+    "proof.md": "ff582b8163e00dbd586fd20452f18300d4997258c82f14d0bc14747ddbd35f77",
+    "scripts/audit_literature.py": "3e7b0fda75c143fb29ad18067e47631848afbacd18f0b77544bbdf9e2a96b14d",
+    "scripts/check_hygiene.py": "f85d32230f3249c27bb4f846df61af63ad50dcd0e1f02d1b8e0828217d8bb3d9",
+    "scripts/prove_theorem_1.py": "18ec28a24a785c21fb7c3df223505ebafa023ad299565801082224c56cdbed62",
+    "scripts/prove_theorem_2.py": "4d887ecc93d67386c0ec79f7226af6fa9703aa84f782f2bcacb87ef88b375f41",
+    "scripts/prove_theorem_3.py": "192d9a02b782a6d35696784c54327f31c54e9eb7792e5698aff82a93e4411b15",
+    "scripts/test_tamper.py": "67ef6d3f727fc02d131802ea72551a5d0f3befda4b262e52ebad2e0cdd4c592b",
+    "scripts/verify_manifest.py": "49745fcde1f32f8a1e6848ad2a2c54433ec8a9d3d22353e727c3662464c0c605",
+    "trace/events.jsonl": "99cc9f629373d1f12d5a4b09f2bbf59184ab4e6b697e2d446e2f35f0ab9e73c4",
+    "verify.sh": "31e31fd4ffef2740b2a34a2a15628006ae3becd88a41827d608087edb22b7188"
+  }
+}

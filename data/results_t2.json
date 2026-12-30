@@ -1,0 +1,105 @@
+{
+  "theorem": "Theorem 2: Certified radius extension (6/125 > 1/25), first explicit moving-frame (eps_0, c), and exact 2D contact-preserving kernel",
+  "theorem_2a_global_radius": {
+    "barrier_note_delta_005_err_mid": "0.169562554959",
+    "branch1_margin_over_half_tau0": "0.000221732477413",
+    "branch2_H0_coeff": "0.270741890464",
+    "branch2_tau_coeff": "0.557487507520",
+    "certified_delta_decimal": "0.048",
+    "certified_delta_rational": "6/125",
+    "certified_r_rational": "49/1000",
+    "credits": "#635 (1e-4) and #2790 (1/25 = 0.04)",
+    "delta_over_r": "48/49",
+    "h_max": "0.0960000000000",
+    "improvement_over_2790": "+20%",
+    "max_Z_norm_arb": "3.6685601171759",
+    "max_Z_norm_sq_exact": "323/24",
+    "midpoint_error_bound": "0.16346503937966",
+    "midpoint_margin_below_one_sixth": "0.00320162728701",
+    "sin_max_y_proj": "0.839467987806",
+    "t_star_max": "0.00773997546768",
+    "tau0_branch_split": "1/80"
+  },
+  "theorem_2b_moving_frame_explicit": {
+    "C_D3_col_max": "0.707106781187",
+    "C_D3_sum": "8.48528137424",
+    "C_E111": "178.661358519",
+    "C_Z_tot": "530.496339222",
+    "C_rem": "613.576822045",
+    "L_max_over_eps": "82.1918754681",
+    "certified_c1_cube_L_coeff": "0.0580530899537",
+    "certified_c_H0_coeff": "> 1/4",
+    "certified_c_rot_edge_coeff": "0.000302359843509",
+    "certified_epsilon_0": "1e-10",
+    "credits": "#13230 (Yue Ma, accepted 2026-12-29; left epsilon_0 unspecified)",
+    "eps_max_continuous_bound": "8.53046719630e-10",
+    "exact_C_Q": "48",
+    "exact_E_a_b_c_ab_bc_ca": "0 identically",
+    "exact_E_abc": "-(1/4) Delta_a Delta_b Delta_c X_i",
+    "exact_J19_nullity": 2,
+    "exact_J19_rank": 19,
+    "exact_M_minus_A_ab": "-(1/8) da db (2 + dc)",
+    "exact_M_minus_A_abc": "-(1/4)(da db + db dc + dc da) - (3/8) da db dc",
+    "exact_M_minus_A_singles": "0 identically",
+    "exact_cube_edge_count": 19,
+    "exact_w_min_cube_edge": "9/152",
+    "injectivity_lipschitz_at_eps0": "1.85826744435e-9",
+    "midpoint_body_error_at_eps0": "0.031250000753315",
+    "scope_note": "Strictly certifies the rotation-defect term c_rot * sum ||Q_{i+e}-Q_i||_F and cube defect c1 * sum L_i + (1/4) sum ||H_{0,i}||_F^2; does NOT optimize eps_0 to its sharp threshold."
+  },
+  "theorem_2c_2d_kernel": {
+    "cubic_part": "u**3/76 + v**3/76",
+    "det_polynomial_exact": "u**3/76 - 3*u**2*v/152 + 3*u**2/38 - 3*u*v**2/152 - 3*u*v/38 + v**3/76 + 3*v**2/38 + 1",
+    "kernel_samples": [
+      {
+        "all_7_contacts_exact_2": true,
+        "density": "18/19",
+        "det_ratio": "1",
+        "u": "0",
+        "v": "0"
+      },
+      {
+        "all_7_contacts_exact_2": true,
+        "density": "22500/23759",
+        "det_ratio": "23759/23750",
+        "u": "1/25",
+        "v": "-1/25"
+      },
+      {
+        "all_7_contacts_exact_2": true,
+        "density": "144/161",
+        "det_ratio": "161/152",
+        "u": "1/2",
+        "v": "-1/2"
+      },
+      {
+        "all_7_contacts_exact_2": true,
+        "density": "4608/4889",
+        "det_ratio": "4889/4864",
+        "u": "1/4",
+        "v": "0"
+      },
+      {
+        "all_7_contacts_exact_2": true,
+        "density": "4608/4889",
+        "det_ratio": "4889/4864",
+        "u": "0",
+        "v": "1/4"
+      },
+      {
+        "all_7_contacts_exact_2": true,
+        "density": "512/543",
+        "det_ratio": "4887/4864",
+        "u": "1/4",
+        "v": "1/4"
+      }
+    ],
+    "quadratic_part": "-3*u**2*v/152 + 3*u**2/38 - 3*u*v**2/152 - 3*u*v/38 + 3*v**2/38",
+    "ray_E1_det": "u**3/76 + 3*u**2/38 + 1",
+    "ray_first_coordinate_zero_float": 0.6666666666666666,
+    "ray_first_coordinate_zero_u": "2/3",
+    "ray_min_noncontact_hit_u": "4/9",
+    "ray_noncontact_hit_count_lt2": 18,
+    "ray_v_eq_minus_u_det": "9*u**2/38 + 1"
+  }
+}
