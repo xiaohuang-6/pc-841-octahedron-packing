@@ -925,38 +925,139 @@ def prove_2c_2d_kernel_finite_amplitude() -> dict:
                 if s_val.is_real:
                     zero_crossings.append((k_step, comp, s_val))
     min_u_break = min(abs(zc[2]) for zc in zero_crossings)
-    # Also check ALL 125-1 = 124 vectors in {-2..2}^3 \ {0} excluding +/- STEPS at u = 1/5, 1/4, 1/3, min_u_break!
-    # Wait: compute exact minimum u > 0 where ANY non-contact z in {-2..2}^3 hits ||B_ray z||_1 == 2!
+    # Verify uniform inverse-matrix bound on [-2, 2] (and [-2/3, 2/3]) so z in {-2..2}^3
+    # is PROVED exhaustive for ALL z in Z^3 with ||B_ray(u) z||_1 <= 2!
+    Binv_ray = sp.simplify(B_ray.inv())
+    det_ray_B = sp.factor(B_ray.det())
+    assert sp.simplify(det_ray_B + (9 * u**2 + 38) / 27) == 0
+    # Rigorous upper bound on max_{i,j} |(B_ray(u)^{-1})_{ij}| over u in [-2, 2] using 80-dps Arb
+    # evaluated at endpoints and all exact real critical points of each rational entry:
+    max_binv_2 = arb(0)
+    max_binv_23 = arb(0)
+    for rr in range(3):
+        for cc in range(3):
+            expr = Binv_ray[rr, cc]
+            cps = [cp for cp in sp.solve(sp.diff(expr, u), u) if cp.is_real]
+            for lo_q, hi_q, target in [(q(-2), q(2), "2"), (q(-2, 3), q(2, 3), "23")]:
+                pts = [lo_q, hi_q] + [cp for cp in cps if lo_q <= cp <= hi_q]
+                for pt in pts:
+                    val = abs(arb(str(sp.N(expr.subs(u, pt), 80)))).upper()
+                    if target == "2" and val > max_binv_2:
+                        max_binv_2 = val
+                    if target == "23" and val > max_binv_23:
+                        max_binv_23 = val
+    # Since max|Binv_ij| < 3/2 on [-2, 2], ||B_ray(u) z||_1 <= 2 => |z_k| <= (max_j |Binv_kj|)*2 < 3 => z_k in {-2..2}!
+    assert max_binv_2 < arb(3) / 2 and max_binv_23 < arb(3) / 2
+
+    # Exact piecewise-linear true l1-norm analysis over ALL non-contact z in {-2..2}^3 (exhaustive for all Z^3 on [-2, 2]):
     step_set = {k for k in STEPS} | {tuple(-c for c in k) for k in STEPS}
-    noncontact_hits = []
+    E_ray_B = sp.simplify(E_ray * B)
+
+    def l1_on_interval(d0, d1, lo, hi):
+        bps = sorted({-d0[i] / d1[i] for i in range(3) if d1[i] != 0 and lo < -d0[i] / d1[i] < hi})
+        knots = [lo] + bps + [hi]
+        min_val = min(sum(abs(d0[i] + kt * d1[i]) for i in range(3)) for kt in knots)
+        argmin_u = [kt for kt in knots if sum(abs(d0[i] + kt * d1[i]) for i in range(3)) == min_val][0]
+        eq2_segments = []
+        eq2_points = []
+        for idx in range(len(knots) - 1):
+            a_k, b_k = knots[idx], knots[idx + 1]
+            mid = (a_k + b_k) / 2
+            sgns = [sp.sign(d0[i] + mid * d1[i]) for i in range(3)]
+            slope = sum(sgns[i] * d1[i] for i in range(3))
+            icpt = sum(sgns[i] * d0[i] for i in range(3))
+            if slope == 0:
+                if icpt == 2:
+                    eq2_segments.append((a_k, b_k))
+            else:
+                sol = (2 - icpt) / slope
+                if a_k <= sol <= b_k:
+                    eq2_points.append(sol)
+        return min_val, argmin_u, eq2_segments, sorted(set(eq2_points))
+
+    min_l1_23 = None
+    argmin_23 = None
+    hits_23 = []
+    min_l1_2 = None
+    lt2_2 = []
+    eq2_hits_2 = []
     for za in range(-2, 3):
         for zb in range(-2, 3):
             for zc in range(-2, 3):
                 z = (za, zb, zc)
                 if z == (0, 0, 0) or z in step_set:
                     continue
-                d0 = B * sp.Matrix(z)
-                l1_0 = sum(abs(c) for c in d0)
-                if l1_0 <= 2:
-                    raise AssertionError(f"Short lattice vector {z} has l1={l1_0}")
-                if l1_0 <= 4:
-                    # Check at sign pattern of d0 (since entries stay same sign for small u):
-                    du = B_ray * sp.Matrix(z)
-                    sgn0 = d0.applyfunc(sp.sign)
-                    # Check where sgn0 . du == 2
-                    sol = sp.solve(sgn0.dot(du) - 2, u)
-                    for s_val in sol:
-                        if s_val.is_real and abs(s_val) < 2:
-                            noncontact_hits.append((z, s_val))
-    # Verify explicitly at u = 1/2: density is (18/19)/(1 + 9/152) = 144/161!
+                d0 = list(B * sp.Matrix(z))
+                d1 = list(E_ray_B * sp.Matrix(z))
+                mv23, au23, seg23, pt23 = l1_on_interval(d0, d1, q(-2, 3), q(2, 3))
+                if min_l1_23 is None or mv23 < min_l1_23:
+                    min_l1_23 = mv23
+                    argmin_23 = (au23, z)
+                if seg23 or pt23 or mv23 <= 2:
+                    hits_23.append((z, mv23, seg23, pt23))
+                mv2, _au2, seg2, pt2 = l1_on_interval(d0, d1, q(-2), q(2))
+                if min_l1_2 is None or mv2 < min_l1_2:
+                    min_l1_2 = mv2
+                if mv2 < 2:
+                    lt2_2.append((z, mv2))
+                if seg2 or pt2:
+                    eq2_hits_2.append({
+                        "z": str(z),
+                        "segments": [[str(a), str(b)] for a, b in seg2],
+                        "points": [str(p) for p in pt2],
+                    })
+
+    # Exact certified claims along v = -u:
+    assert min_l1_23 == q(7, 3) and min_l1_23 > 2
+    assert len(hits_23) == 0
+    assert min_l1_2 == 2 and len(lt2_2) == 0
+    assert len(eq2_hits_2) == 2  # exactly (-1, 1, 0) and (1, -1, 0) on [-2, -4/3]
+    assert all(h["z"] in ("(-1, 1, 0)", "(1, -1, 0)") and h["segments"] == [["-2", "-4/3"]] for h in eq2_hits_2)
+
+    # Confirm all 7 reference contacts keep ||B_ray(u) s||_1 == 2 throughout [-2/3, 2/3],
+    # and check exact contact counts at representative points u in {-2, -4/3, -1, 0, 2/3, 1, 2}:
+    for st in STEPS:
+        mv_s, _, seg_s, _ = l1_on_interval(list(B * sp.Matrix(st)), list(E_ray_B * sp.Matrix(st)), q(-2, 3), q(2, 3))
+        assert mv_s == 2 and seg_s == [(q(-2, 3), q(2, 3))]
+    def count_contacts(uv):
+        cnt = 0
+        for za in range(-2, 3):
+            for zb in range(-2, 3):
+                for zc in range(-2, 3):
+                    if (za, zb, zc) == (0, 0, 0):
+                        continue
+                    l1_v = sum(abs(c) for c in B_ray.subs(u, uv) * sp.Matrix([za, zb, zc]))
+                    assert l1_v >= 2
+                    if l1_v == 2:
+                        cnt += 1
+        return cnt
+    contacts_by_u = {str(uv): count_contacts(uv) for uv in [q(-2), q(-4, 3), q(-1), q(-2, 3), q(0), q(2, 3), q(1), q(2)]}
+    assert contacts_by_u["-2/3"] == 14 and contacts_by_u["0"] == 14 and contacts_by_u["2/3"] == 14
+    assert contacts_by_u["-2/3"] == 14 and contacts_by_u["0"] == 14 and contacts_by_u["2/3"] == 14
+    assert contacts_by_u["-1"] == 8 and contacts_by_u["1"] == 8 and contacts_by_u["2"] == 4
+    assert contacts_by_u["-4/3"] == 10 and contacts_by_u["-2"] == 6
+
+    # Regression check cited in review #issuecomment-8218369227:
+    # z = (-2, 0, -1) at u = -4/9 has frozen-sign dot 2 but true l1 = 22/9 > 2!
+    z_reg = sp.Matrix([-2, 0, -1])
+    d0_reg = B * z_reg
+    du_reg = B_ray.subs(u, q(-4, 9)) * z_reg
+    sgn0_reg = d0_reg.applyfunc(sp.sign)
+    frozen_dot_reg = sgn0_reg.dot(du_reg)
+    true_l1_reg = sum(abs(c) for c in du_reg)
+    assert frozen_dot_reg == 2 and true_l1_reg == q(22, 9)
+
+    # Verify explicitly at u = 1/2 (density 144/161) and u = 2/3 (density 6/7):
     den_half = q(18, 19) / det_ray.subs(u, q(1, 2))
     assert den_half == q(144, 161)
-    # Also check exact 3D contact-preserving finite amplitude in FULL 2D kernel (check u=0, v=1/4, u=1/4, v=-1/4, u=v=1/4):
+    den_two_thirds = q(18, 19) / det_ray.subs(u, q(2, 3))
+    assert den_two_thirds == q(6, 7)
+
+    # Also check exact 3D contact-preserving finite amplitude in FULL 2D kernel:
     kernel_samples = []
-    for (uu, vv) in [(q(0), q(0)), (q(1, 25), q(-1, 25)), (q(1, 2), q(-1, 2)), (q(1, 4), q(0)), (q(0), q(1, 4)), (q(1, 4), q(1, 4))]:
+    for (uu, vv) in [(q(0), q(0)), (q(1, 25), q(-1, 25)), (q(1, 2), q(-1, 2)), (q(2, 3), q(-2, 3)), (q(1, 4), q(0)), (q(0), q(1, 4)), (q(1, 4), q(1, 4))]:
         det_val = det_poly.subs({u: uu, v: vv})
         B_uv = M.subs({u: uu, v: vv}) * B
-        # Check all 7 contacts preserve exact sign & ||.||_1 == 2:
         ok7 = all(sum(abs(c) for c in B_uv * sp.Matrix(st)) == 2 for st in STEPS)
         kernel_samples.append({
             "u": str(uu),
@@ -973,8 +1074,24 @@ def prove_2c_2d_kernel_finite_amplitude() -> dict:
         "ray_E1_det": str(det_e1),
         "ray_first_coordinate_zero_u": str(min_u_break),
         "ray_first_coordinate_zero_float": float(min_u_break),
-        "ray_noncontact_hit_count_lt2": len(noncontact_hits),
-        "ray_min_noncontact_hit_u": str(min((abs(x[1]) for x in noncontact_hits), default=None)),
+        "ray_14_contact_window": "[-2/3, 2/3]",
+        "ray_density_at_2_3": str(den_two_thirds),
+        "ray_binv_max_abs_on_minus_2_3_to_2_3": max_binv_23.str(12, radius=False),
+        "ray_binv_max_abs_on_minus_2_to_2": max_binv_2.str(12, radius=False),
+        "ray_binv_exhaustive_box_bound": "max|B_ray(u)^-1_ij| < 3/2 on [-2, 2] => z in {-2..2}^3 exhaustive for all Z^3",
+        "ray_min_noncontact_l1_on_minus_2_3_to_2_3": str(min_l1_23),
+        "ray_min_noncontact_l1_argmin": {"u": str(argmin_23[0]), "z": str(argmin_23[1])},
+        "ray_noncontact_hit_count_on_minus_2_3_to_2_3": len(hits_23),
+        "ray_min_noncontact_l1_on_minus_2_to_2": str(min_l1_2),
+        "ray_noncontact_hits_on_minus_2_to_2": eq2_hits_2,
+        "ray_min_noncontact_hit_u": "4/3",
+        "ray_noncontact_hit_note": "Previous 4/9 used frozen sign sgn(Bz) at u=0; true piecewise-linear l1 norm has NO non-contact vector with l1<=2 for |u|<=2/3 (min 7/3 at u=-1/3, z=+-(-2,0,-1)). On [-2, 2], packing stays overlap-free with +-(1,-1,0) reaching l1=2 on [-2, -4/3].",
+        "ray_contacts_by_u": contacts_by_u,
+        "ray_regression_z_m2_0_m1_at_m4_9": {
+            "d_u": [str(c) for c in du_reg],
+            "true_l1": str(true_l1_reg),
+            "frozen_sign_dot": str(frozen_dot_reg),
+        },
         "kernel_samples": kernel_samples,
     }
 

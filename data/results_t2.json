@@ -74,6 +74,13 @@
       },
       {
         "all_7_contacts_exact_2": true,
+        "density": "6/7",
+        "det_ratio": "21/19",
+        "u": "2/3",
+        "v": "-2/3"
+      },
+      {
+        "all_7_contacts_exact_2": true,
         "density": "4608/4889",
         "det_ratio": "4889/4864",
         "u": "1/4",
@@ -95,11 +102,68 @@
       }
     ],
     "quadratic_part": "-3*u**2*v/152 + 3*u**2/38 - 3*u*v**2/152 - 3*u*v/38 + 3*v**2/38",
+    "ray_14_contact_window": "[-2/3, 2/3]",
     "ray_E1_det": "u**3/76 + 3*u**2/38 + 1",
+    "ray_binv_exhaustive_box_bound": "max|B_ray(u)^-1_ij| < 3/2 on [-2, 2] => z in {-2..2}^3 exhaustive for all Z^3",
+    "ray_binv_max_abs_on_minus_2_3_to_2_3": "1.07142857143",
+    "ray_binv_max_abs_on_minus_2_to_2": "1.17898014464",
+    "ray_contacts_by_u": {
+      "-1": 8,
+      "-2": 6,
+      "-2/3": 14,
+      "-4/3": 10,
+      "0": 14,
+      "1": 8,
+      "2": 4,
+      "2/3": 14
+    },
+    "ray_density_at_2_3": "6/7",
     "ray_first_coordinate_zero_float": 0.6666666666666666,
     "ray_first_coordinate_zero_u": "2/3",
-    "ray_min_noncontact_hit_u": "4/9",
-    "ray_noncontact_hit_count_lt2": 18,
+    "ray_min_noncontact_hit_u": "4/3",
+    "ray_min_noncontact_l1_argmin": {
+      "u": "-1/3",
+      "z": "(-2, 0, -1)"
+    },
+    "ray_min_noncontact_l1_on_minus_2_3_to_2_3": "7/3",
+    "ray_min_noncontact_l1_on_minus_2_to_2": "2",
+    "ray_noncontact_hit_count_on_minus_2_3_to_2_3": 0,
+    "ray_noncontact_hit_note": "Previous 4/9 used frozen sign sgn(Bz) at u=0; true piecewise-linear l1 norm has NO non-contact vector with l1<=2 for |u|<=2/3 (min 7/3 at u=-1/3, z=+-(-2,0,-1)). On [-2, 2], packing stays overlap-free with +-(1,-1,0) reaching l1=2 on [-2, -4/3].",
+    "ray_noncontact_hits_on_minus_2_to_2": [
+      {
+        "points": [
+          "-4/3"
+        ],
+        "segments": [
+          [
+            "-2",
+            "-4/3"
+          ]
+        ],
+        "z": "(-1, 1, 0)"
+      },
+      {
+        "points": [
+          "-4/3"
+        ],
+        "segments": [
+          [
+            "-2",
+            "-4/3"
+          ]
+        ],
+        "z": "(1, -1, 0)"
+      }
+    ],
+    "ray_regression_z_m2_0_m1_at_m4_9": {
+      "d_u": [
+        "1/9",
+        "-19/9",
+        "-2/9"
+      ],
+      "frozen_sign_dot": "2",
+      "true_l1": "22/9"
+    },
     "ray_v_eq_minus_u_det": "9*u**2/38 + 1"
   }
 }
